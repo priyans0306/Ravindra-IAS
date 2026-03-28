@@ -1,0 +1,1069 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ravindra IAS – UPSC Coaching Excellence</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #000000;
+            background: linear-gradient(150deg, #f4f6fb, #e8edfb);
+        }
+
+        h1, h2, h3, h4, h5 {
+            color: #000000;
+        }
+
+        p, li, a, .menu a, .badge, .feature p {
+            color: #000000;
+        }
+
+        .social-icons a {
+            color: #ffffff;
+        }
+        
+        section.animatable {
+            opacity: 0;
+            transform: translateY(24px);
+            transition: opacity 0.65s ease-out, transform 0.65s ease-out;
+            will-change: opacity, transform;
+        }
+
+        section.animatable.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Navigation */
+        header {
+            position: sticky;
+            top: 0;
+            background: rgba(255,255,255,0.92);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.12);
+            z-index: 1000;
+        }
+        
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.7rem 1.5rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            font-size: 1.65rem;
+            font-weight: bold;
+            color: #c41e3a;
+        }
+
+        .menu {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+        
+        .menu a {
+            text-decoration: none;
+            color: #333;
+            transition: color 0.3s;
+        }
+        
+        .menu a:hover {
+            color: #c41e3a;
+        }
+        
+        .enrol-btn {
+            background: #c41e3a;
+            color: white;
+            padding: 0.7rem 1.5rem;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: background 0.3s;
+        }
+        
+        .enrol-btn:hover {
+            background: #a01830;
+        }
+        
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #ffffff 0%, #f2f4ff 100%);
+            color: #111;
+            padding: 6rem 2rem;
+            text-align: center;
+            min-height: 500px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            border-bottom: 4px solid rgba(255,255,255,0.3);
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('https://images.unsplash.com/photo-1523473827537-48f44ab85f19?auto=format&fit=crop&w=1350&q=80') center/cover no-repeat;
+            opacity: 0.10;
+            z-index: -1;
+            filter: brightness(0.92);
+        }
+        
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            line-height: 1.2;
+        }
+        
+        .hero p {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+            opacity: 0.95;
+        }
+
+        .hero-image-wrapper {
+            max-width: 700px;
+            width: 90%;
+            margin: 1rem auto 1.6rem;
+            border-radius: 14px;
+            overflow: hidden;
+            box-shadow: 0 12px 30px rgba(0,0,0,0.25);
+            border: 2px solid rgba(255,255,255,0.35);
+            background: rgba(255,255,255,0.08);
+        }
+
+        .hero-image {
+            width: 100%;
+            height: 320px;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.45s ease;
+        }
+
+        .hero-image-wrapper:hover .hero-image {
+            transform: scale(1.02);
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        
+        .btn {
+            padding: 0.9rem 2rem;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: transform 0.3s, box-shadow 0.3s;
+            text-decoration: none;
+            display: inline-block;
+        }
+        
+        .btn-primary {
+            background: #c41e3a;
+            color: white;
+        }
+        
+        .btn-secondary {
+            background: white;
+            color: #764ba2;
+        }
+        
+        .btn:hover {
+            transform: translateY(-2px) scale(1.03);
+            box-shadow: 0 8px 30px rgba(0,0,0,0.25);
+            animation: buttonGlow 1.2s ease-in-out infinite alternate;
+        }
+
+        .enrol-btn {
+            background: linear-gradient(90deg, #c41e3a 0%, #ff006a 100%);
+            box-shadow: 0 4px 16px rgba(196, 30, 65, 0.45);
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        .enrol-btn:hover {
+            transform: translateY(-2px) scale(1.02);
+            box-shadow: 0 10px 30px rgba(196, 30, 65, 0.45);
+        }
+
+        .enrol-btn.scroll-animate,
+        .menu a.scroll-animate,
+        .cta-buttons .btn.scroll-animate {
+            animation: slideDown 0.5s ease-out forwards;
+        }
+
+        @keyframes buttonGlow {
+            0% { box-shadow: 0 8px 20px rgba(196, 30, 65, 0.4); }
+            100% { box-shadow: 0 10px 28px rgba(196, 30, 65, 0.65); }
+        }
+
+        @keyframes slideDown {
+            0% {
+                transform: translateY(-16px);
+                opacity: 0;
+            }
+            100% {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        /* Sections */
+        section {
+            padding: 4rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .section-title {
+            font-size: 2.2rem;
+            color: #333;
+            text-align: center;
+            margin-bottom: 3rem;
+            position: relative;
+        }
+        
+        .section-title::after {
+            content: '';
+            width: 80px;
+            height: 4px;
+            background: #c41e3a;
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        
+        /* About Section */
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            align-items: center;
+            margin-top: 2rem;
+        }
+
+        .about-image {
+            border-radius: 14px;
+            overflow: hidden;
+            box-shadow: 0 10px 28px rgba(0,0,0,0.18);
+            border: 1px solid rgba(196, 196, 196, 0.45);
+        }
+
+        .about-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+            object-fit: cover;
+        }
+
+        .resource-card, .result-card {
+            background: linear-gradient(135deg, rgba(255,255,255,0.95), rgba(255,255,255,0.80));
+            border: 1px solid rgba(196, 196, 196, 0.5);
+            border-radius: 14px;
+            padding: 1.8rem;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+            transition: transform 0.28s ease, box-shadow 0.28s ease;
+        }
+
+        .resource-card:hover, .result-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 14px 32px rgba(0,0,0,0.16);
+        }
+
+        .resource-card img, .result-card img, .about-image img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            border-radius: 10px;
+            margin-bottom: 1rem;
+        }
+
+        .about-text h3 {
+            color: #c41e3a;
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+        }
+        
+        .badges {
+            display: flex;
+            gap: 1rem;
+            margin-top: 2rem;
+            flex-wrap: wrap;
+        }
+        
+        .badge {
+            background: #f0f0f0;
+            padding: 1rem;
+            border-radius: 8px;
+            text-align: center;
+            font-weight: bold;
+            color: #764ba2;
+        }
+        
+        /* Courses Section */
+        .courses-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+        
+        .course-card {
+            background: rgba(255,255,255,0.95);
+            border: 1px solid rgba(196, 196, 196, 0.5);
+            border-radius: 14px;
+            padding: 2rem;
+            transition: transform 0.3s, box-shadow 0.3s, border-color 0.3s;
+            box-shadow: 0 3px 14px rgba(0,0,0,0.08);
+            backdrop-filter: blur(6px);
+        }
+        
+        .course-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 24px rgba(0,0,0,0.18);
+            border-color: rgba(196, 54, 83, 0.7);
+        }
+        
+        .course-card h3 {
+            color: #764ba2;
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+        }
+        
+        .course-card ul {
+            margin: 1.5rem 0;
+            padding-left: 1.5rem;
+        }
+        
+        .course-card li {
+            margin: 0.5rem 0;
+            color: #666;
+        }
+        
+        /* Features Section */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+        
+        .feature {
+            text-align: center;
+            background: rgba(255,255,255,0.95);
+            padding: 1.2rem;
+            border-radius: 10px;
+            border: 1px solid rgba(196, 196, 196, 0.4);
+            box-shadow: 0 8px 18px rgba(0,0,0,0.06);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .feature:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 24px rgba(0,0,0,0.14);
+        }
+        
+        .feature-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+        
+        .feature h3 {
+            color: #764ba2;
+            margin-bottom: 0.5rem;
+        }
+        
+        /* FAQ Section */
+        .faq-container {
+            max-width: 800px;
+            margin: 2rem auto;
+        }
+        
+        .faq-item {
+            background: #f9f9f9;
+            margin-bottom: 1rem;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        
+        .faq-question {
+            background: #e8e8e8;
+            padding: 1.5rem;
+            cursor: pointer;
+            font-weight: bold;
+            color: #333;
+            user-select: none;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .faq-question:hover {
+            background: #d8d8d8;
+        }
+        
+        .faq-answer {
+            padding: 1.5rem;
+            display: none;
+            color: #666;
+        }
+        
+        .faq-item.active .faq-answer {
+            display: block;
+        }
+        
+        /* Contact Section */
+        .contact-wrapper {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+        
+        .contact-form input,
+        .contact-form textarea {
+            width: 100%;
+            padding: 0.8rem;
+            margin-bottom: 1rem;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-family: inherit;
+        }
+        
+        .contact-info {
+            background: #f9f9f9;
+            padding: 2rem;
+            border-radius: 8px;
+        }
+        
+        .contact-info p {
+            margin-bottom: 1.5rem;
+            color: #666;
+        }
+        
+        /* Footer */
+        footer {
+            background: linear-gradient(135deg, #1f1f3a, #2f2e52);
+            color: #f5f5f5;
+            padding: 3rem 2rem 1rem;
+            text-align: center;
+            border-top: 1px solid rgba(255,255,255,0.2);
+        }
+        
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+            text-align: left;
+        }
+        
+        .social-icons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            font-size: 1.5rem;
+        }
+
+        .social-icons a {
+            color: #ffffff;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.35rem;
+            padding: 0.45rem 0.7rem;
+            border-radius: 8px;
+            background: rgba(255, 255, 255, 0.12);
+            border: 1px solid rgba(255, 255, 255, 0.35);
+            transition: all 0.3s ease;
+        }
+
+        .social-icons a:hover {
+            color: #ffffff;
+            background: linear-gradient(135deg, #ff2050, #ff8a00);
+            box-shadow: 0 10px 20px rgba(255, 52, 98, 0.28);
+            transform: translateY(-2px);
+        }
+
+        .social-icons a span {
+            color: #ffd700;
+        }
+
+        /* Modal Popup */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.5);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 2000;
+        }
+
+        .modal-overlay.active {
+            display: flex;
+        }
+
+        .modal-box {
+            background: #fff;
+            padding: 1.5rem;
+            border-radius: 8px;
+            max-width: 400px;
+            width: 90%;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            text-align: center;
+        }
+
+        .modal-box h3 {
+            margin-bottom: 1rem;
+            color: #333;
+        }
+
+        .modal-box p {
+            margin-bottom: 1.2rem;
+            color: #555;
+        }
+
+        .modal-close {
+            background: #c41e3a;
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 5px;
+            border: none;
+            cursor: pointer;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .menu {
+                display: none;
+            }
+            
+            .hero h1 {
+                font-size: 1.8rem;
+            }
+            
+            .about-content,
+            .contact-wrapper {
+                grid-template-columns: 1fr;
+            }
+            
+            .cta-buttons {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <nav>
+            <div class="logo">Ravindra IAS</div>
+            <ul class="menu">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#courses">Courses</a></li>
+                <li><a href="#resources">Resources</a></li>
+                <li><a href="#results">Results</a></li>
+                <li><a href="#why-us">Why Us</a></li>
+                <li><a href="#faq">FAQ</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            <button class="enrol-btn" id="enrollBtn">Enroll Now</button>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <h1>Your UPSC Journey, Our Guidance</h1>
+        <p>Structured courses, expert mentorship, proven results</p>
+        <div class="hero-image-wrapper">
+            <img class="hero-image" src="https://images.unsplash.com/photo-1513258496099-48168024aec0?auto=format&fit=crop&w=1350&q=80" alt="UPSC journey representation">
+        </div>
+        <div class="cta-buttons">
+            <button class="btn btn-primary" id="btnExploreCourses">Explore Courses</button>
+            <button class="btn btn-secondary" id="btnBookCounseling">Book Free Counselling</button>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about">
+        <h2 class="section-title">About Ravindra IAS</h2>
+        <div class="about-content">
+            <div class="about-image">
+                <img src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&w=950&q=80" alt="Students studying together">
+            </div>
+            <div class="about-text">
+                <h3>Excellence in UPSC Coaching</h3>
+                <p>With over 15 years of experience, Ravindra IAS has guided thousands of aspirants towards their dream Civil Service careers. Our mission is to provide structured, personalized, and result-oriented coaching that transforms aspirations into achievements.</p>
+                <p style="margin-top: 1rem;">We believe in the power of mentorship, proven pedagogy, and consistent support throughout your UPSC journey.</p>
+                <div class="badges" style="margin-top: 1.5rem; display: flex; gap: 1rem; flex-wrap: wrap;">
+                    <div class="badge">500+ Selections</div>
+                    <div class="badge">15+ Years</div>
+                    <div class="badge">ISO Certified</div>
+                    <div class="badge">Expert Faculty</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Courses Section -->
+    <section id="courses">
+        <h2 class="section-title">Our Programs</h2>
+        <div class="courses-container">
+            <div class="course-card">
+                <h3>📚 Integrated Foundation Course</h3>
+                <p><strong>Duration:</strong> 12 months</p>
+                <p><strong>Mode:</strong> Online & Offline</p>
+                <ul>
+                    <li>Complete UPSC syllabus coverage</li>
+                    <li>Daily live classes & revisions</li>
+                    <li>Regular test series</li>
+                    <li>One-on-one mentorship</li>
+                </ul>
+                <button class="btn btn-primary course-join" data-course="Integrated Foundation" style="width: 100%; margin-top: 1rem;">Join Now</button>
+            </div>
+            <div class="course-card">
+                <h3>🎯 Prelims Mastery</h3>
+                <p><strong>Duration:</strong> 6 months</p>
+                <p><strong>Mode:</strong> Online & Offline</p>
+                <ul>
+                    <li>Focused prelims preparation</li>
+                    <li>Current affairs integration</li>
+                    <li>Weekly mock tests</li>
+                    <li>Strategy sessions</li>
+                </ul>
+                <button class="btn btn-primary course-join" data-course="Prelims Mastery" style="width: 100%; margin-top: 1rem;">Join Now</button>
+            </div>
+            <div class="course-card">
+                <h3>✍️ Mains & Interview</h3>
+                <p><strong>Duration:</strong> 6 months</p>
+                <p><strong>Mode:</strong> Online & Offline</p>
+                <ul>
+                    <li>Answer-writing workshops</li>
+                    <li>Interview mock sessions</li>
+                    <li>Personality assessment</li>
+                    <li>Comprehensive feedback</li>
+                </ul>
+                <button class="btn btn-primary course-join" data-course="Mains & Interview" style="width: 100%; margin-top: 1rem;">Join Now</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Resources Section -->
+    <section id="resources">
+        <h2 class="section-title">Learning Resources</h2>
+        <div class="courses-container">
+            <div class="resource-card">
+                <img src="https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=900&q=80" alt="E-Book resource">
+                <h3>📘 E-Books & PDFs</h3>
+                <p>Full subject manuals, current affairs compilations, model answers, and strategy guides.</p>
+                <ul>
+                    <li>Downloadable revision notes</li>
+                    <li>Weekly current affairs summary</li>
+                    <li>Daily practice templates</li>
+                </ul>
+            </div>
+            <div class="resource-card">
+                <img src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=900&q=80" alt="Video lectures">
+                <h3>🎥 Video Library</h3>
+                <p>Recorded lectures, strategy sessions, and solved paper explanations.</p>
+                <ul>
+                    <li>Concept clarity videos</li>
+                    <li>Test analysis and methodology</li>
+                    <li>Interview preparation tips</li>
+                </ul>
+            </div>
+            <div class="resource-card">
+                <img src="https://images.unsplash.com/photo-1571260899304-425eee4c7efc?auto=format&fit=crop&w=900&q=80" alt="Practice tests">
+                <h3>🧩 Practice Material</h3>
+                <p>Mock tests, previous-year questions, test analytics, and answer writing drills.</p>
+                <ul>
+                    <li>Timed full-length tests</li>
+                    <li>Subject-wise quizzes</li>
+                    <li>Performance tracking</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Results Section -->
+    <section id="results">
+        <h2 class="section-title">Proven Results</h2>
+        <div class="features-grid">
+            <div class="feature">
+                <div class="feature-icon">🏅</div>
+                <h3>500+ Selections</h3>
+                <p>Students selected in UPSC CSE from 2020-2024 in IAS/IPS and allied services.</p>
+            </div>
+            <div class="feature">
+                <div class="feature-icon">📈</div>
+                <h3>Consistent Top Scores</h3>
+                <p>Average prelims batch score 145+, mains cumulative 602+ with top rank percentile.</p>
+            </div>
+            <div class="feature">
+                <div class="feature-icon">🎯</div>
+                <h3>Success Rate 84%</h3>
+                <p>Our batch-enrollment success rate is much higher than national average.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="why-us">
+        <h2 class="section-title">Why Choose Ravindra IAS</h2>
+        <div class="features-grid">
+            <div class="feature">
+                <div class="feature-icon">👨‍🏫</div>
+                <h3>Expert Faculty</h3>
+                <p>Experienced educators with proven track records in UPSC coaching</p>
+            </div>
+            <div class="feature">
+                <div class="feature-icon">🎓</div>
+                <h3>Personalized Mentorship</h3>
+                <p>One-on-one guidance tailored to your strengths and weaknesses</p>
+            </div>
+            <div class="feature">
+                <div class="feature-icon">📊</div>
+                <h3>Proven Pedagogy</h3>
+                <p>Structured methodology refined through years of success</p>
+            </div>
+            <div class="feature">
+                <div class="feature-icon">💻</div>
+                <h3>Flexible Options</h3>
+                <p>Learn online or offline, at your own pace and convenience</p>
+            </div>
+            <div class="feature">
+                <div class="feature-icon">🏆</div>
+                <h3>Consistent Results</h3>
+                <p>500+ selections in the last 5 years across all services</p>
+            </div>
+            <div class="feature">
+                <div class="feature-icon">📚</div>
+                <h3>Comprehensive Resources</h3>
+                <p>Study materials, test series, and current affairs updates</p>
+            </div>
+        </div>
+        <div style="text-align: center; margin-top: 3rem;">
+            <button class="btn btn-primary" id="btnBookDemo">Book a Demo Class</button>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section id="faq">
+        <h2 class="section-title">Frequently Asked Questions</h2>
+        <div class="faq-container">
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFaq(this)">
+                    <span>What is the course duration?</span>
+                    <span>+</span>
+                </div>
+                <div class="faq-answer">
+                    Our integrated foundation course spans 12 months, while specialized prelims and mains courses are 6 months each. Custom durations are available based on individual requirements.
+                </div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFaq(this)">
+                    <span>What is the fee structure?</span>
+                    <span>+</span>
+                </div>
+                <div class="faq-answer">
+                    Our fees are competitively priced and transparent. Contact us for detailed fee structures. We also offer scholarships based on merit and financial need.
+                </div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFaq(this)">
+                    <span>Online vs Offline - Which is better?</span>
+                    <span>+</span>
+                </div>
+                <div class="faq-answer">
+                    Both formats are equally effective. Online offers flexibility, while offline provides direct interaction. Many students opt for a hybrid approach based on their schedule.
+                </div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFaq(this)">
+                    <span>Are scholarships available?</span>
+                    <span>+</span>
+                </div>
+                <div class="faq-answer">
+                    Yes, we offer merit-based and need-based scholarships. Contact our counseling team to explore eligibility and application process.
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact">
+        <h2 class="section-title">Get in Touch</h2>
+        <div class="contact-wrapper">
+            <form id="mainContactForm" class="contact-form">
+                <input type="text" id="nameInput" placeholder="Your Name" required>
+                <input type="email" id="emailInput" placeholder="Your Email" required>
+                <input type="tel" id="phoneInput" placeholder="Phone Number" required>
+                <select id="courseInterest" style="width: 100%; padding: 0.8rem; margin-bottom: 1rem; border: 1px solid #ddd; border-radius: 5px;">
+                    <option value="">Select Course Interest</option>
+                    <option>Foundation Course</option>
+                    <option>Prelims Mastery</option>
+                    <option>Mains & Interview</option>
+                </select>
+                <textarea id="messageInput" placeholder="Your Message" rows="4"></textarea>
+                <button type="submit" class="btn btn-primary" style="width: 100%;">Submit</button>
+            </form>
+            <div class="contact-info">
+                <h3 style="color: #764ba2; margin-bottom: 1.5rem;">Contact Details</h3>
+                <p><strong>📞 Phone:</strong> +91 9876543210</p>
+                <p><strong>📧 Email:</strong> info@ravindraias.com</p>
+                <p><strong>💬 WhatsApp:</strong> +91 9876543210</p>
+                <p><strong>📍 Address:</strong> New Delhi, India</p>
+                <div class="social-icons" style="margin-top: 2rem;">
+                    <a href="#">📺 YouTube</a>
+                    <a href="#">📸 Instagram</a>
+                    <a href="#">✈️ Telegram</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div>
+                <h4>Quick Links</h4>
+                <ul style="list-style: none;">
+                    <li><a href="#courses" style="color: white; text-decoration: none;">Courses</a></li>
+                    <li><a href="#resources" style="color: white; text-decoration: none;">Resources</a></li>
+                    <li><a href="#results" style="color: white; text-decoration: none;">Results</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4>Newsletter</h4>
+                <p>Subscribe for latest updates and study tips</p>
+                <input type="email" placeholder="Your Email" style="width: 100%; padding: 0.5rem; border: none; border-radius: 3px;">
+            </div>
+            <div>
+                <h4>Follow Us</h4>
+                <div class="social-icons">
+                    <a href="#">YouTube</a>
+                    <a href="#">Instagram</a>
+                    <a href="#">Telegram</a>
+                </div>
+            </div>
+        </div>
+        <hr style="border: 1px solid #555; margin: 1rem 0;">
+        <p>&copy; 2024 Ravindra IAS. All rights reserved. | <a href="#" style="color: white; text-decoration: none;">Privacy Policy</a></p>
+    </footer>
+
+    <div id="confirmationModal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+        <div class="modal-box">
+            <h3 id="modalTitle">Submission Received</h3>
+            <p id="modalText">Your message has been submitted.</p>
+            <button type="button" class="modal-close" id="modalCloseBtn">OK</button>
+        </div>
+    </div>
+
+    <script>
+        function toggleFaq(element) {
+            element.parentElement.classList.toggle('active');
+        }
+
+        function showModal(title, message) {
+            document.getElementById('modalTitle').textContent = title;
+            document.getElementById('modalText').textContent = message;
+            document.getElementById('confirmationModal').classList.add('active');
+        }
+
+        function closeModal() {
+            document.getElementById('confirmationModal').classList.remove('active');
+        }
+
+        document.getElementById('modalCloseBtn').addEventListener('click', closeModal);
+        document.getElementById('confirmationModal').addEventListener('click', function(event) {
+            if (event.target === this) closeModal();
+        });
+
+        document.getElementById('enrollBtn').addEventListener('click', function() {
+            window.location.href = 'enroll.html';
+        });
+
+        function scrollToAndReveal(element) {
+            if (!element) return;
+            element.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            element.classList.add('visible');
+            setTimeout(function() {
+                element.classList.add('visible');
+            }, 120);
+        }
+
+        document.querySelectorAll('nav .menu a').forEach(function(link) {
+            link.addEventListener('click', function(event) {
+                event.preventDefault();
+                var targetID = this.getAttribute('href');
+                if (!targetID || targetID === '#') return;
+                var targetElement = document.querySelector(targetID);
+                scrollToAndReveal(targetElement);
+            });
+        });
+
+        document.getElementById('btnExploreCourses').addEventListener('click', function() {
+            scrollToAndReveal(document.getElementById('courses'));
+        });
+
+        document.getElementById('btnBookCounseling').addEventListener('click', function() {
+            scrollToAndReveal(document.getElementById('contact'));
+        });
+
+        document.getElementById('btnBookDemo').addEventListener('click', function() {
+            document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });
+            showModal('Demo Booking', 'Fill the contact form to request a demo class.');
+        });
+
+        document.querySelectorAll('.course-join').forEach(function(button) {
+            button.addEventListener('click', function() {
+                var course = button.getAttribute('data-course');
+                window.location.href = 'enroll.html?course=' + encodeURIComponent(course);
+            });
+        });
+
+        document.getElementById('mainContactForm').addEventListener('submit', function(event) {
+            event.preventDefault();
+            var name = document.getElementById('nameInput').value.trim();
+            var email = document.getElementById('emailInput').value.trim();
+            var phone = document.getElementById('phoneInput').value.trim();
+            var course = document.getElementById('courseInterest').value;
+            var message = document.getElementById('messageInput').value.trim();
+
+            if (!name || !email || !phone || !course) {
+                showModal('Incomplete Form', 'Please fill in all required fields before submitting.');
+                return;
+            }
+
+            showModal('Query Submitted', 'Thank you ' + name + '! Your request for "' + course + '" has been sent.');
+            this.reset();
+        });
+
+        function initSectionReveal() {
+            var sections = document.querySelectorAll('section');
+            sections.forEach(function(section) {
+                section.classList.add('animatable');
+            });
+
+            var observer = new IntersectionObserver(function(entries) {
+                entries.forEach(function(entry) {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, {
+                threshold: 0.12
+            });
+
+            sections.forEach(function(section) {
+                observer.observe(section);
+            });
+        }
+
+        initSectionReveal();
+
+        var newsletterBtn = document.getElementById('newsletterBtn');
+        if (newsletterBtn) {
+            newsletterBtn.addEventListener('click', function() {
+                var emailInput = document.getElementById('newsletterEmail');
+                var email = emailInput ? emailInput.value.trim() : '';
+                if (!email) {
+                    showModal('Newsletter', 'Please enter your email to subscribe.');
+                    return;
+                }
+                showModal('Subscribed', 'Thanks for subscribing with ' + email + '!');
+                if (emailInput) emailInput.value = '';
+            });
+        }
+
+        var headerAnimationTriggered = false;
+
+        function animateHeaderButtonsOnce() {
+            if (headerAnimationTriggered) return;
+
+            var enrollBtn = document.getElementById('enrollBtn');
+            var navLinks = document.querySelectorAll('.menu a');
+            var ctaBtns = document.querySelectorAll('.cta-buttons .btn');
+
+            if (enrollBtn) {
+                enrollBtn.classList.add('scroll-animate');
+            }
+
+            navLinks.forEach(function(link, index) {
+                link.classList.add('scroll-animate');
+                link.style.animationDelay = (index * 80) + 'ms';
+            });
+
+            ctaBtns.forEach(function(btn, index) {
+                btn.classList.add('scroll-animate');
+                btn.style.animationDelay = (index * 100) + 'ms';
+            });
+
+            headerAnimationTriggered = true;
+        }
+
+        function handleHeaderButtonScrollAnimation() {
+            if (window.scrollY > 60) {
+                animateHeaderButtonsOnce();
+            }
+        }
+
+        window.addEventListener('scroll', handleHeaderButtonScrollAnimation);
+        window.addEventListener('load', handleHeaderButtonScrollAnimation);
+
+        var params = new URLSearchParams(window.location.search);
+        var prefillCourse = params.get('course');
+        if (prefillCourse) {
+            var select = document.getElementById('courseInterest');
+            if (select) {
+                var decoded = decodeURIComponent(prefillCourse);
+                for (var i = 0; i < select.options.length; i++) {
+                    if (select.options[i].text === decoded) {
+                        select.selectedIndex = i;
+                        break;
+                    }
+                }
+                if (select.selectedIndex === 0 && decoded) {
+                    var newOption = document.createElement('option');
+                    newOption.text = decoded;
+                    newOption.value = decoded;
+                    select.add(newOption);
+                    select.value = decoded;
+                }
+            }
+        }
+    </script>
+</body>
+</html>

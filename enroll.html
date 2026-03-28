@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Enroll – Ravindra IAS</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; margin: 0; padding: 0; background: #f8f8f8; color: #333; }
+        .container { max-width: 700px; margin: 3rem auto; background: white; border-radius: 10px; padding: 2rem; box-shadow: 0 0 15px rgba(0,0,0,0.08); }
+        h1 { color: #c41e3a; text-align: center; margin-bottom: 1.2rem; }
+        form { display: grid; gap: 1rem; }
+        input, select, textarea { width: 100%; padding: 0.8rem; border: 1px solid #ddd; border-radius: 5px; font-family: inherit; }
+        button { background: #c41e3a; color: white; border: none; padding: 0.9rem 1.2rem; border-radius: 5px; cursor: pointer; }
+        button:hover { background: #a01830; }
+        .back-link { display: block; text-align: center; margin-top: 1rem; color: #764ba2; text-decoration: none; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Enroll with Ravindra IAS</h1>
+        <form id="enrollForm">
+            <input type="text" id="enrollName" placeholder="Your Full Name" required>
+            <input type="email" id="enrollEmail" placeholder="Email" required>
+            <input type="tel" id="enrollPhone" placeholder="Phone Number" required>
+            <select id="enrollCourse" required>
+                <option value="">Select Course</option>
+                <option>Integrated Foundation</option>
+                <option>Prelims Mastery</option>
+                <option>Mains & Interview</option>
+            </select>
+            <textarea id="enrollMessage" placeholder="Any questions for the enrolment team" rows="4"></textarea>
+            <button type="submit">Submit Enrollment Request</button>
+        </form>
+        <a class="back-link" href="ias.html">← Back to Home</a>
+    </div>
+    <script>
+        function prefillEnrollmentCourse() {
+            var params = new URLSearchParams(window.location.search);
+            var course = params.get('course');
+            if (!course) return;
+            course = decodeURIComponent(course);
+            var courseInput = document.getElementById('enrollCourse');
+            for (var i = 0; i < courseInput.options.length; i++) {
+                if (courseInput.options[i].text === course) {
+                    courseInput.selectedIndex = i;
+                    return;
+                }
+            }
+            var opt = document.createElement('option');
+            opt.text = course;
+            opt.value = course;
+            courseInput.add(opt);
+            courseInput.value = course;
+        }
+
+        document.getElementById('enrollForm').addEventListener('submit', function(event) {
+            event.preventDefault();
+            var name = document.getElementById('enrollName').value.trim();
+            var email = document.getElementById('enrollEmail').value.trim();
+            var phone = document.getElementById('enrollPhone').value.trim();
+            var course = document.getElementById('enrollCourse').value;
+            if (!name || !email || !phone || !course) {
+                alert('Please fill all required fields to submit your enrollment request.');
+                return;
+            }
+            alert('Enrollment request submitted successfully!\n\nName: ' + name + '\nCourse: ' + course + '\nWe will contact you soon.');
+            this.reset();
+        });
+
+        prefillEnrollmentCourse();
+    </script>
+</body>
+</html>
